@@ -5,7 +5,7 @@ use opencv::{
     core::Size,
     core::Mat,
     core::Vector,
-    core::get_cuda_enabled_device_count,
+   // core::get_cuda_enabled_device_count,
     highgui::named_window,
     highgui::resize_window,
     highgui::imshow,
@@ -129,7 +129,7 @@ fn probe_video(capture: &mut VideoCapture) ->  Result<(f32, f32, f32), AppError>
 fn prepare_neural_net(mf: ModelFormat, mv: ModelVersion, weights: &str, configuration: Option<String>, net_size: (i32, i32)) -> Result<Box<dyn ModelTrait>, AppError> {
 
     /* Check if CUDA is an option at all */
-    let cuda_count = get_cuda_enabled_device_count()?;
+    let cuda_count = 0;
     let cuda_available = cuda_count > 0;
     println!("CUDA is {}", if cuda_available { "'available'" } else { "'not available'" });
     println!("Model format is '{:?}'", mf);

@@ -1,6 +1,6 @@
 [input]
     # Source URL of video: https://www.youtube.com/watch?v=KBsqQez-O4w
-    video_src = "./data/4K_Video_of_Highway_Traffic.mp4"
+    video_src = "/home/sc02/rust-road-traffic/data/4K_Video_of_Highway_Traffic.mp4"
     # Use string below for usage with CSI camera (where sensor-id is camera indentifier)
     # video_src = "nvarguscamerasrc sensor-id=0 ! video/x-raw(memory:NVMM), width=(int)1280, height=(int)720, format=(string)NV12, framerate=(fraction)30/1 ! nvvidconv flip-method=0 ! video/x-raw, width=(int)1280, height=(int)720, format=(string)BGRx ! videoconvert ! video/x-raw, format=(string)BGR ! appsink"
     # Two options: rtsp / any number corresponding to local camera
@@ -8,28 +8,28 @@
     # typ = "local"
 
 [debug]
-    enable = true
+    enable = false
 
 [output]
     # Define attributes for imshow() if needed
-    enable = true
-    width = 1024
-    height = 720
+    enable = false
+    width = 640
+    height = 480
     window_name = "Toy GUI"
 
 [detection]
     # Available model_versions: v3, v4, v7, v8
     # Default is v3
-    network_ver = 7
+    network_ver = 4
     # Available model formats: "darknet", "onnx"
     # Default is "darknet"
     network_format = "darknet"
-    network_weights = "./data/yolov7.weights"
-    network_cfg = "./data/yolov7.cfg"
+    network_weights = "./data/yolov4-tiny.weights"
+    network_cfg = "./data/yolov4-tiny.cfg"
     conf_threshold = 0.4
     nms_threshold = 0.2
-    net_width = 608
-    net_height = 608
+    net_width = 416
+    net_height = 416
     # Target classes to be used in filtering.
     # Leave array empty if all net classes should be used
     target_classes = ["car", "motorbike", "bus", "train", "truck"]
@@ -93,7 +93,7 @@
 
 [worker]
     # Period to reset analytics
-    reset_data_milliseconds = 30000
+    reset_data_milliseconds = 5000
 
 [rest_api]
     # REST API attributes
